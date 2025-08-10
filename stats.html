@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Stats</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+          <nav class ="navbar">
+            <div class="navdiv">
+                <div class="logo"><a href="#"><i class="fas fa-dumbbell"></i> ForgeFit</a></div>
+                <ul>
+               <li> <a href="index.html">Home</a> </li>  
+                  <li><a href="stats.html">Stats </li>
+                 <li><a href="trainer.html">Trainer</a></li>
+                 <li><a href="subscription.html">Subscription</a></li>
+                
+                    
+                </ul>
+        
+            </div>
+           </nav>
+
+
+                
+    
+    <section class="stats-page">
+        <h1>Our Gym Achievements 💪</h1>
+        <div class="stats-container">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h2 class="counter" data-target="1500">0</h2>
+                <p>Members Trained</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-tie"></i>
+                <h2 class="counter" data-target="40">0</h2>
+                <p>Certified Trainers</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <h2 class="counter" data-target="700">0</h2>
+                <p>Programs Completed</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <h2 class="counter" data-target="120">0</h2>
+                <p>Fitness Events</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d, #1a1a1a);
+    min-height: 100vh;
+    color: white;
+}
+
+
+
+.navbar{  
+  font-family: Calibri, sans-serif;
+  padding-right: 15px;
+  padding-left: 15px;
+  
+}
+
+.navdiv{
+    display: flex;  
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo a {
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #faf9f7;
+  font-family: 'Orbitron', Calibri, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 1px;
+}
+
+.logo i {
+  font-size: 30px;
+  color: #f8f8f7;
+}
+li{
+    list-style: none;
+    display: inline;
+}
+li a{
+    color:white;
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 20px;
+}
+li a:hover {
+  color: rgb(161, 161, 161);         /* Change text color on hover */
+  text-decoration: underline; /* Optional: underline on hover */
+  transition: 0.3s ease; /* Smooth effect */
+}
+
+
+.stats-page {
+    padding: 120px 20px 80px;
+    text-align: center;
+}
+
+.stats-page h1 {
+    font-size: clamp(40px, 6vw, 60px);
+    margin-bottom: 60px;
+    background: linear-gradient(45deg, #ff4500, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card i {
+    font-size: 40px;
+    color: #f8f6f5;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover i {
+    color: #ffd700;
+    transform: scale(1.2);
+}
+
+
+
+.stat-card p {
+    font-size: 18px;
+    color: #e0e0e0;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+</style>
+</html>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.counter');
+    
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const step = target / 100;
+        let current = 0;
+        
+        const timer = setInterval(() => {
+  current += step;              // Add a little bit to the current number
+  if (current >= target) {      // If we reached or passed the target number
+    counter.textContent = target; // Show the target number exactly
+    clearInterval(timer);         // Stop the repeating action (animation)
+  } else {
+    counter.textContent = Math.floor(current); // Otherwise, show the current number (rounded down)
+  }
+}, 20);
+
+    };
+    
+    // Start animation immediately
+    counters.forEach(counter => {
+        animateCounter(counter);
+    });
+});
+</script>
